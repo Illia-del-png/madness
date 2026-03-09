@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madness Equipment | Спортивний екіп</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #eeeeee;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: #1e1e1e;
+            margin: 40px 20px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            border-top: 4px solid #ff4d4d;
+        }
+
+        header { text-align: center; margin-bottom: 30px; }
+        .logo { height: 80px; width: auto; margin-bottom: 10px; }
+        
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 0.9em;
+        }
+
+        h1 { font-size: 1.8em; text-transform: uppercase; letter-spacing: 2px; margin: 10px 0; }
+        .tagline { color: #888; font-style: italic; margin-bottom: 30px; font-size: 0.9em; }
+
+        .product-card {
+            background: #252525;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .product-card:hover {
+            border-left: 3px solid #ff4d4d;
+            background: #2a2a2a;
+        }
+
+        .product-name { font-size: 1.1em; font-weight: bold; display: block; margin-bottom: 5px; }
+        .price { color: #ff4d4d; font-size: 1.2em; font-weight: bold; }
+
+        button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            width: 100%;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+        button:hover { background-color: #cc0000; transform: scale(1.02); }
+        button:active { transform: scale(0.98); }
+
+        .cart-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #444;
+        }
+
+        #total-price { color: #ff4d4d; font-size: 1.3em; font-weight: bold; }
+        
+        .badge {
+            background: #444;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7em;
+            margin-left: 5px;
+        }
+
+        .slider {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+}
+
+.slides img {
+    width: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 77, 77, 0.7);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.contact-form {
+    background: #252525;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.contact-form input, .contact-form select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #333;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 5px;
+    box-sizing: border-box; /* Щоб поля не вилазили за край */
+}
+
+.call-btn {
+    display: inline-block;
+    background: #28a745; /* Зелений для дзвінка */
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.call-btn:hover { background: #218838; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="logo.png" alt="Madness Logo" class="logo">
+        <nav>
+            <a href="#">Каталог</a>
+            <a href="#">Про нас</a>
+            <a href="#">Контакти</a>
+        </nav>
+        <h1>Madness Equipment</h1>
+        <p class="tagline">Професійне спорядження для тих, хто працює на результат</p>
+    </header>
+
+    <main>
+       
+        <div class="product-card">
+            <span class="product-name">Силова комплексна стійка на двох опорах стаціонарна</span>
+            <span class="price">9000 грн</span>
+            <button onclick="addToCart(9000)">Додати в кошик</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-name">Стійка силова відкидна Wallfit Pro <span class="badge">PRO</span></span>
+            <span class="price">9800 грн</span>
+            <button onclick="addToCart(9800)">Додати в кошик</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-name">Силова комплексна стійка настінна складна</span>
+            <span class="price">11000 грн</span>
+            <button onclick="addToCart(11000)">Додати в кошик</button>
+        </div>
+
+<div class="product-card">
+            <span class="product-name">Силова комплексна стійка на чотирьох опорах стаціонарна</span>
+            <span class="price">13000 грн</span>
+            <button onclick="addToCart(13000)">Додати в кошик</button>
+        </div>
+
+<div class="product-card">
+            <span class="product-name">Страхувальні опори для штанги</span>
+            <span class="price">2000 грн</span>
+            <button onclick="addToCart(2000)">Додати в кошик</button>
+        </div>
+
+<div class="product-card">
+            <span class="product-name">Тримач грифів настінний</span>
+            <span class="price">700 грн</span>
+            <button onclick="addToCart(700)">Додати в кошик</button>
+        </div>
+
+<div class="product-card">
+            <span class="product-name">Тримачі для штанги (комплект)</span>
+            <span class="price">700 грн</span>
+            <button onclick="addToCart(700)">Додати в кошик</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-name">Лавка комплексна настінна</span>
+            <span class="price">7000 грн</span>
+            <button onclick="addToCart(7000)">Додати в кошик</button>
+        </div>
+
+<div class="product-card">
+            <span class="product-name">Тримач-важіль для грифу</span>
+            <span class="price">1500 грн</span>
+            <button onclick="addToCart(1500)">Додати в кошик</button>
+        </div>
+
+<div class="product-card">
+            <span class="product-name">Дельта</span>
+            <span class="price">6000 грн</span>
+            <button onclick="addToCart(6000)">Додати в кошик</button>
+        </div>
+
+<div class="product-card">
+            <span class="product-name">Кутовий модуль тяги</span>
+            <span class="price">6900 грн</span>
+            <button onclick="addToCart(6900)">Додати в кошик</button>
+        </div>
+
+<div class="product-card">
+            <span class="product-name">Тримач дисків штанги для силової рами</span>
+            <span class="price">1500 грн</span>
+            <button onclick="addToCart(1500)">Додати в кошик</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-name">Бруси навісні</span>
+            <span class="price">2000 грн</span>
+            <button onclick="addToCart(2000)">Додати в кошик</button>
+        </div>
+
+<div class="product-card">
+            <span class="product-name">Турнік комплексний</span>
+            <span class="price">3000 грн</span>
+            <button onclick="addToCart(3000)">Додати в кошик</button>
+        </div>
+
+        <div class="product-card">
+            <span class="product-name">Турнік комплексний настінний</span>
+            <span class="price">6000 грн</span>
+            <button onclick="addToCart(6000)">Додати в кошик</button>
+        </div>
+
+    <div class="product-card">
+            <span class="product-name">Тримач дисків для штанги настінний</span>
+            <span class="price">2200 грн</span>
+            <button onclick="addToCart(2200)">Додати в кошик</button>
+    </main>
+
+<section class="contact-section">
+    <h3>Зв'язатися з нами 📞</h3>
+    
+    <a href="tel:+380XXXXXXXXX" class="call-btn">Зателефонувати менеджеру</a>
+
+    <div class="contact-form">
+        <h4>Залишити заявку</h4>
+        <input type="text" id="client-name" placeholder="Ваше ім'я">
+        
+        <label style="font-size: 0.8em; color: #888; display: block; text-align: left; margin-top: 10px;">Оберіть область доставки:</label>
+        <select id="client-city">
+            <option value="Київська область / м. Київ">Київська область / м. Київ</option>
+            <option value="Вінницька область">Вінницька область</option>
+            <option value="Волинська область">Волинська область</option>
+            <option value="Дніпропетровська область">Дніпропетровська область</option>
+            <option value="Донецька область">Донецька область</option>
+            <option value="Житомирська область">Житомирська область</option>
+            <option value="Закарпатська область">Закарпатська область</option>
+            <option value="Запорізька область">Запорізька область</option>
+            <option value="Івано-Франківська область">Івано-Франківська область</option>
+            <option value="Кіровоградська область">Кіровоградська область</option>
+            <option value="Луганська область">Луганська область</option>
+            <option value="Львівська область">Львівська область</option>
+            <option value="Миколаївська область">Миколаївська область</option>
+            <option value="Одеська область">Одеська область</option>
+            <option value="Полтавська область">Полтавська область</option>
+            <option value="Рівненська область">Рівненська область</option>
+            <option value="Сумська область">Сумська область</option>
+            <option value="Тернопільська область">Тернопільська область</option>
+            <option value="Харківська область">Харківська область</option>
+            <option value="Херсонська область">Херсонська область</option>
+            <option value="Хмельницька область">Хмельницька область</option>
+            <option value="Черкаська область">Черкаська область</option>
+            <option value="Чернівецька область">Чернівецька область</option>
+            <option value="Чернігівська область">Чернігівська область</option>
+            <option value="АР Крим">АР Крим</option>
+        </select>
+
+    <section class="contact-section">
+        <label style="font-size: 0.8em; color: #888;">Де вам зручніше відповісти?</label>
+        <select id="client-messenger">
+            <option value="Telegram">Telegram</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Viber">Viber</option>
+            <option value="WhatsApp">WhatsApp</option>
+        </select>
+        
+        <button onclick="sendOrder()">Відправити дані</button>
+    </div>
+</section>
+
+    <section class="cart-section">
+        <h3>Твій кошик 🛒</h3>
+        <p>Всього до оплати: <span id="total-price">0</span> грн</p>
+        <div style="display: flex; gap: 10px;">
+            <button style="background: #444;" onclick="resetCart()">Очистити</button>
+            <button onclick="checkout()">Оформити замовлення</button>
+        </div>
+    </section>
+</div>
+
+<script>
+    let currentTotal = 0;
+
+    // Старі функції (кошик)
+    function addToCart(price) {
+        currentTotal += price;
+        document.getElementById('total-price').innerText = currentTotal;
+    }
+
+    function resetCart() {
+        currentTotal = 0;
+        document.getElementById('total-price').innerText = currentTotal;
+    }
+
+    function checkout() {
+        if (currentTotal > 0) {
+            alert('Замовлення на суму ' + currentTotal + ' грн прийнято!');
+        } else {
+            alert('Кошик порожній!');
+        }
+    }
+
+    // ТВОЯ НОВА ФУНКЦІЯ ДЛЯ КОНТАКТІВ (Третій пункт):
+    function sendOrder() {
+        const name = document.getElementById('client-name').value;
+        const city = document.getElementById('client-city').value;
+        const phone = document.getElementById('client-phone').value;
+        const messenger = document.getElementById('client-messenger').value;
+
+        if(name && phone && city) {
+            alert('Дякуємо, ' + name + '! Ми отримали ваші дані (' + city + '). Зв’яжемося з вами через ' + messenger + ' найближчим часом.');
+        } else {
+            alert('Будь ласка, заповніть основні поля (Ім’я, Місто та Телефон)');
+        }
+    }
+</script>
+
+</body>
+</html>
